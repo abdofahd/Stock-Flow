@@ -17,20 +17,20 @@
 | OD-08 | .NET SDK | تثبيت SDK 10 وتثبيته في `global.json` |
 | OD-09 | Email في التطوير | `Mailpit` في Docker Compose |
 
+## حُسمت في Identity & Tenancy (2026-12-31)
+OD-13 (ADR-024 و 025)، OD-14 (ADR-026)، OD-20 (ADR-039)، OD-21 (ADR-040)، OD-22 (ADR-041).
+
 ## تُحسم لاحقًا (قبل الـ Phase المذكورة)
 | ID | السؤال | Phase |
 |---|---|---|
 | OD-10 | شكل رقم الأمر (مقترح `PO-000001` لكل Tenant) | 1 |
 | OD-11 | rounding وحدود الكميات الكسرية | 1 |
 | OD-12 | Idempotency: expiry و replay | 1 |
-| OD-13 | مدة الدعوة وحالات العضوية | 1 |
-| OD-14 | Time zone الافتراضي | 1 |
 | OD-15 | مكتبة i18n | 6 |
 | OD-16 | مزود البريد الفعلي | 12 |
 | OD-17 | استضافة SQL Server وحجم الـ VPS | 12 |
 | OD-18 | مدة الاحتفاظ بالـ Audit | 11 |
 | OD-19 | تخزين صور المنتجات | بعد v1 |
-| OD-20 | هل نحتاج permission `inventory.reserve`؟ الحجز يتم عبر `sales.confirm` | 1 |
 
 ## Lifecycles
 
