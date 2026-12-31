@@ -17,7 +17,7 @@
 - `POST tenants` (شركة إضافية لمستخدم مسجل)
 - `GET|PUT tenants/current`
 - `GET tenants/current/members`، `PUT .../members/{id}/roles`، `POST .../members/{id}/suspend|reactivate|remove`
-- `GET|POST tenants/current/invitations`، `POST .../{id}/revoke|resend`، `POST invitations/{token}/accept`
+- `GET|POST tenants/current/invitations`، `POST .../{id}/revoke|resend`، `POST invitations/accept` (الـ token في الـ body، ADR-036)
 - `GET permissions`، CRUD على `tenants/current/roles`
 
 ## Catalog & Warehousing

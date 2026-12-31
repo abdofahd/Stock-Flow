@@ -28,6 +28,29 @@
 | 022 | تثبيت .NET SDK 10 وتثبيته في `global.json` | تطابق محلي و CI و Docker |
 | 023 | `Mailpit` للبريد أثناء التطوير | |
 
+## Identity & Tenancy (اعتمدت 2026-12-31)
+
+| ADR | القرار | السبب / الثمن |
+|---|---|---|
+| 024 | الدعوة صالحة 7 أيام، و`resend` يغير الـ token ويجدد المدة | |
+| 025 | حالات العضوية `Active`، `Suspended`، `Removed` | الدعوة ليست حالة عضوية |
+| 026 | `TimeZoneId` من المتصفح وقت التسجيل مع validation، والـ fallback هو `UTC` | |
+| 027 | دمج `TenantSettings` في `Tenant` | لا إعدادات تبرر جدولًا في v1 |
+| 028 | `Owner` يملك كل الصلاحيات ضمنيًا، وهو الدور الجاهز الوحيد لكل Tenant | الصلاحيات الجديدة تشمله تلقائيًا |
+| 029 | مفتاح `Permission` هو `Code` | استثناء من قاعدة `Guid` |
+| 030 | Access token ‏10 دقائق. Refresh: خمول 14 يومًا وحد أقصى 30 يومًا | |
+| 031 | إعادة استخدام refresh token تلغي الـ session فورًا، بدون grace window | ضياع رد الـ refresh قد يجبر على login جديد |
+| 032 | إدارة المنصة يدوية في v1، بدون `Platform Admin` | |
+| 033 | `TenantInvitationRole`، وإعادة فحص anti-escalation وقت القبول: صاحب الدعوة `Active` ويملك كل صلاحيات الأدوار | الصلاحيات قد تتغير بين الدعوة والقبول |
+| 034 | أي عملية تمس `Owner` تقفل صف `Tenant` أولًا (`UPDLOCK`) | منع زوال آخر Owner بالتزامن |
+| 035 | الـ access token يحمل `sid`، وتُفحص الـ session مع العضوية في كل request | `logout` يسري فورًا |
+| 036 | `POST invitations/accept` والـ token في الـ body | منع تسربه إلى logs |
+| 037 | حفظ `Data Protection keys` في مكان دائم | وإلا تبطل روابط البريد مع كل redeploy |
+| 038 | تخطي query filters مسموح فقط في: عرض شركاتي، `select-tenant` / `refresh`، قبول الدعوة؛ ولكل منها test | |
+| 039 | Permission catalog حسب `SECURITY.md`. لا `inventory.reserve` ولا `notifications.read` | الحجز عبر `sales.confirm`، وكل مستخدم يقرأ إشعاراته |
+| 040 | قبول الدعوة يتطلب login ببريد مؤكد يطابق بريد الدعوة | الرابط وحده لا يكفي للانضمام |
+| 041 | تُرفض الدعوة والقبول لأي عضو `Active` أو `Suspended`. الإيقاف يُرفع بـ `reactivate` فقط | منع تخطي الإيقاف بدعوة جديدة |
+
 ## Versions (فحص 2026-12-31، تُثبّت عند التثبيت)
 | التقنية | الإصدار | ملاحظة |
 |---|---|---|
