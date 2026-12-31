@@ -1,0 +1,37 @@
+# .NET
+bin/
+obj/
+artifacts/
+TestResults/
+coverage*/
+*.user
+.vs/
+
+# Node / frontend
+node_modules/
+dist/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.pem
+*.key
+secrets/
+
+# Data and backups
+*.bak
+*.mdf
+*.ldf
+*.log
+logs/
+
+# IDE / OS
+.idea/
+Thumbs.db
+.DS_Store
