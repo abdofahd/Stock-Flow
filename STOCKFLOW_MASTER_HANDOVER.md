@@ -3,7 +3,8 @@
 > **Document purpose:** This file is the consolidated source of truth for continuing the StockFlow project in Claude Desktop using the owner-configured MCP connection. It summarizes the decisions, requirements, architecture, constraints, workflow, and end-to-end delivery plan agreed in the planning conversation. It is a structured handover, not a verbatim export of the entire chat transcript.
 >
 > **Baseline:** v1.3 — 26 December 2026  
-> **Project status:** Planning / requirements baseline. No application code has been approved or implemented yet.
+> **Project status:** Planning / requirements baseline. No application code has been approved or implemented yet.  
+> **تحديث 2026-12-31:** القرارات المعتمدة بعد هذا الـ baseline موجودة في `docs/TECHNICAL_DECISIONS.md`، وتتقدم على أي نص هنا عند التعارض.
 
 ---
 
